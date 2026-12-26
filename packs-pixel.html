@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packs Pixel VIP</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0014;
+    font-family: 'Press Start 2P', monospace, system-ui;
+    color: #fff;
+    min-height: 100vh;
+    image-rendering: pixelated;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+  #container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .visual {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+    border: 4px solid #ff00aa;
+    box-shadow: 0 0 20px #ff00aa;
+    overflow: hidden;
+  }
+  .visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+  }
+  .menu-overlay {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(10, 0, 20, 0.92);
+    border: 3px solid #ff00ff;
+    border-top: none;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+    text-shadow: 2px 2px 0 #000;
+  }
+  @media (min-width: 700px) {
+    #container { flex-direction: row; align-items: flex-start; gap: 0; }
+    .visual { max-width: 480px; flex-shrink: 0; }
+    .menu-overlay {
+      width: 320px;
+      max-width: 320px;
+      border-top: 3px solid #ff00ff;
+      border-left: none;
+      height: 100%;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+  }
+  .item {
+    cursor: pointer;
+    padding: 8px 6px;
+    border-bottom: 2px solid #ff00aa55;
+    transition: background 0.1s, transform 0.1s;
+    user-select: none;
+  }
+  .item:hover, .item:active {
+    background: #ff00aa44;
+    transform: scale(1.02);
+  }
+  .item::after { content: ' ►'; color: #ffff00; font-size: 0.85em; }
+  .item strong { color: #ffff00; }
+  .panel {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90vw, 420px);
+    background: #120020;
+    border: 4px solid #00ffff;
+    box-shadow: 0 0 30px #00ffff;
+    padding: 18px;
+    z-index: 100;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .panel h3 { color: #ffff00; margin-bottom: 10px; font-size: 14px; }
+  .close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    cursor: pointer;
+    color: #ff00aa;
+    font-size: 20px;
+  }
+  .music-toggle {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    background: #ff00aa;
+    color: #000;
+    border: none;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    z-index: 50;
+  }
+  .overlay-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 90;
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="container">
+  <div class="visual">
+    <img src="promo-clean.gif" alt="Promo pixel animada">
+  </div>
+  <div class="menu-overlay">
+    <div class="item" data-service="packs">
+      <strong>Packs a partir de 4€</strong><br>
+      (vídeo com rosto · 5min)
+    </div>
+    <div class="item" data-service="vip1">
+      VIP mensal<br><strong>10€</strong>
+    </div>
+    <div class="item" data-service="vip3">
+      VIP 3 meses<br><strong>15€</strong>
+    </div>
+    <div class="item" data-service="vipforever">
+      VIP pra sempre<br><strong>30€</strong>
+    </div>
+    <div class="item" data-service="sexting">
+      Sexting: <strong>8€</strong><br>
+      20min / 10€ 30min<br>
+      (+2€ rosto / +2€ áudio)
+    </div>
+    <div class="item" data-service="avaliacao">
+      Avaliação completa<br><strong>4€</strong>
+    </div>
+    <div class="item" data-service="gatinhas">
+      Pack das Gatinhas<br><strong>2€</strong> cada
+    </div>
+  </div>
+</div>
+
+<div class="overlay-bg" id="overlay-bg" onclick="closePanel()"></div>
+<div id="panel" class="panel">
+  <span class="close" onclick="closePanel()">×</span>
+  <h3 id="panel-title"></h3>
+  <p id="panel-desc"></p>
+</div>
+
+<button class="music-toggle" onclick="toggleMusic()">♪ Música</button>
+
+<script>
+const services = {
+  packs: {
+    title: "Packs a partir de 4€",
+    desc: "Vídeos exclusivos com rosto a partir de 4€. Cada pack tem cerca de 5 minutos de conteúdo exclusivo."
+  },
+  vip1: {
+    title: "VIP Mensal - 10€",
+    desc: "Acesso mensal ao conteúdo VIP. Atualizações frequentes e prioridade nos pedidos."
+  },
+  vip3: {
+    title: "VIP 3 meses - 15€",
+    desc: "Pacote trimestral com desconto. Melhor custo-benefício para quem quer mais tempo de acesso."
+  },
+  vipforever: {
+    title: "VIP pra sempre - 30€",
+    desc: "Acesso vitalício a todo o conteúdo. Pague uma vez e tenha acesso permanente."
+  },
+  sexting: {
+    title: "Sexting",
+    desc: "Sessões de sexting: 8€ por 20min ou 10€ por 30min. +2€ com rosto e +2€ com áudio. Interação em tempo real."
+  },
+  avaliacao: {
+    title: "Avaliação Completa - 4€",
+    desc: "Avaliação completa por 4€. Análise detalhada e feedback personalizado."
+  },
+  gatinhas: {
+    title: "Pack das Gatinhas",
+    desc: "Escolha quantas gatinhas da network quiser. 2€ cada. Cada gatinha vem com 15 fotos e 1 vídeo."
+  }
+};
+
+let audioCtx;
+let musicPlaying = false;
+let musicNodes = [];
+
+function playClick() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'square';
+  osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.08);
+  gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.1);
+}
+
+function startMusic() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (musicPlaying) return;
+  musicPlaying = true;
+  const notes = [261, 329, 392, 329, 261, 196, 247, 196];
+  let time = audioCtx.currentTime;
+  notes.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'square';
+    osc.frequency.value = freq;
+    gain.gain.value = 0.08;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(time + i * 0.25);
+    osc.stop(time + i * 0.25 + 0.2);
+    musicNodes.push(osc);
+  });
+  setTimeout(() => {
+    if (musicPlaying) {
+      musicNodes = [];
+      startMusic();
+    }
+  }, notes.length * 250);
+}
+
+function stopMusic() {
+  musicPlaying = false;
+  musicNodes.forEach(n => { try { n.stop(); } catch(e){} });
+  musicNodes = [];
+}
+
+function toggleMusic() {
+  if (musicPlaying) stopMusic();
+  else startMusic();
+}
+
+document.querySelectorAll('.item').forEach(el => {
+  el.addEventListener('click', () => {
+    playClick();
+    const key = el.dataset.service;
+    const s = services[key];
+    document.getElementById('panel-title').textContent = s.title;
+    document.getElementById('panel-desc').textContent = s.desc;
+    document.getElementById('panel').style.display = 'block';
+    document.getElementById('overlay-bg').style.display = 'block';
+  });
+});
+
+function closePanel() {
+  playClick();
+  document.getElementById('panel').style.display = 'none';
+  document.getElementById('overlay-bg').style.display = 'none';
+}
+</script>
+</body>
+</html>
