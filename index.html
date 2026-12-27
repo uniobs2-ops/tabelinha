@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Packs Pixel VIP</title>
+<title>Lojinha Pixel - Dudinha</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -12,104 +12,72 @@
     color: #fff;
     min-height: 100vh;
     image-rendering: pixelated;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
+    padding: 10px;
   }
-  #container {
-    position: relative;
-    width: 100%;
-    max-width: 900px;
+  #app {
+    max-width: 1000px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 12px;
+  }
+  @media (min-width: 800px) {
+    #app { flex-direction: row; align-items: flex-start; }
+    .visual { flex: 1; max-width: 480px; }
+    .shop { flex: 1; }
   }
   .visual {
-    position: relative;
     width: 100%;
-    max-width: 600px;
-    aspect-ratio: 1 / 1;
     border: 4px solid #ff00aa;
-    box-shadow: 0 0 20px #ff00aa;
-    overflow: hidden;
+    box-shadow: 0 0 15px #ff00aa;
   }
-  .visual img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    image-rendering: pixelated;
-    display: block;
-  }
-  .menu-overlay {
-    width: 100%;
-    max-width: 600px;
-    background: rgba(10, 0, 20, 0.92);
+  .visual img { width: 100%; display: block; image-rendering: pixelated; }
+  .shop {
+    background: rgba(10,0,20,0.9);
     border: 3px solid #ff00ff;
-    border-top: none;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    padding: 12px;
     font-size: 11px;
-    line-height: 1.4;
-    text-shadow: 2px 2px 0 #000;
+    line-height: 1.5;
   }
-  @media (min-width: 700px) {
-    #container { flex-direction: row; align-items: flex-start; gap: 0; }
-    .visual { max-width: 480px; flex-shrink: 0; }
-    .menu-overlay {
-      width: 320px;
-      max-width: 320px;
-      border-top: 3px solid #ff00ff;
-      border-left: none;
-      height: 100%;
-      max-height: 480px;
-      overflow-y: auto;
-    }
-  }
-  .item {
-    cursor: pointer;
-    padding: 8px 6px;
+  .product {
     border-bottom: 2px solid #ff00aa55;
-    transition: background 0.1s, transform 0.1s;
-    user-select: none;
-  }
-  .item:hover, .item:active {
-    background: #ff00aa44;
-    transform: scale(1.02);
-  }
-  .item::after { content: ' ►'; color: #ffff00; font-size: 0.85em; }
-  .item strong { color: #ffff00; }
-  .panel {
-    display: none;
-    position: fixed;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: min(90vw, 420px);
-    background: #120020;
-    border: 4px solid #00ffff;
-    box-shadow: 0 0 30px #00ffff;
-    padding: 18px;
-    z-index: 100;
-    font-size: 12px;
-    line-height: 1.6;
-  }
-  .panel h3 { color: #ffff00; margin-bottom: 10px; font-size: 14px; }
-  .close {
-    position: absolute;
-    top: 8px;
-    right: 10px;
+    padding: 10px 0;
     cursor: pointer;
-    color: #ff00aa;
-    font-size: 20px;
   }
+  .product:hover { background: #ff00aa22; }
+  .product strong { color: #ffff00; }
+  .options {
+    display: none;
+    background: #120020;
+    padding: 10px;
+    margin: 6px 0;
+    border: 2px solid #00ffff;
+  }
+  .options label { display: block; margin: 6px 0; cursor: pointer; }
+  .cart {
+    margin-top: 16px;
+    background: #1a0028;
+    border: 3px solid #ffff00;
+    padding: 10px;
+  }
+  .cart h3 { color: #ffff00; margin-bottom: 8px; }
+  .cart-item { margin: 4px 0; display: flex; justify-content: space-between; }
+  .btn {
+    background: #ff00aa;
+    color: #000;
+    border: none;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .btn:hover { background: #ff55cc; }
+  .total { color: #00ff00; font-weight: bold; margin-top: 8px; }
   .music-toggle {
     position: fixed;
-    bottom: 12px;
-    left: 12px;
+    bottom: 10px;
+    left: 10px;
     background: #ff00aa;
     color: #000;
     border: none;
@@ -119,107 +87,159 @@
     cursor: pointer;
     z-index: 50;
   }
-  .overlay-bg {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 90;
-  }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="container">
+<div id="app">
   <div class="visual">
-    <img src="promo-clean.gif" alt="Promo pixel animada">
+    <img src="promo-clean.gif" alt="Promo">
   </div>
-  <div class="menu-overlay">
-    <div class="item" data-service="packs">
-      <strong>Packs a partir de 4€</strong><br>
-      (vídeo com rosto · 5min)
+  <div class="shop">
+    <h2 style="color:#ff00aa; margin-bottom:10px;">LOJINHA PIXEL</h2>
+
+    <div class="product" onclick="toggleOptions('packs')">
+      <strong>Packs de Vídeo</strong> — a partir de 4€ (5min, exclusivo)
     </div>
-    <div class="item" data-service="vip1">
-      VIP mensal<br><strong>10€</strong>
+    <div id="opts-packs" class="options">
+      <label><input type="radio" name="packs" value="1" checked> 1 pack — 4€</label>
+      <label><input type="radio" name="packs" value="2"> 2 packs — 8€</label>
+      <label><input type="radio" name="packs" value="3"> 3 packs — 10€</label>
+      <label><input type="radio" name="packs" value="4"> 4 packs — 13€</label>
+      <label><input type="radio" name="packs" value="5"> 5 packs — 18€</label>
+      <button class="btn" onclick="addPacks()">Adicionar ao carrinho</button>
     </div>
-    <div class="item" data-service="vip3">
-      VIP 3 meses<br><strong>15€</strong>
+
+    <div class="product" onclick="addSimple('VIP Mensal', 10)">
+      <strong>VIP Mensal</strong> — 10€
     </div>
-    <div class="item" data-service="vipforever">
-      VIP pra sempre<br><strong>30€</strong>
+    <div class="product" onclick="addSimple('VIP 3 meses', 15)">
+      <strong>VIP 3 meses</strong> — 15€
     </div>
-    <div class="item" data-service="sexting">
-      Sexting: <strong>8€</strong><br>
-      20min / 10€ 30min<br>
-      (+2€ rosto / +2€ áudio)
+    <div class="product" onclick="addSimple('VIP pra sempre', 30)">
+      <strong>VIP pra sempre</strong> — 30€
     </div>
-    <div class="item" data-service="avaliacao">
-      Avaliação completa<br><strong>4€</strong>
+
+    <div class="product" onclick="toggleOptions('sexting')">
+      <strong>Sexting</strong> — base 8€ (20min)
     </div>
-    <div class="item" data-service="gatinhas">
-      Pack das Gatinhas<br><strong>2€</strong> cada
+    <div id="opts-sexting" class="options">
+      <p>Base: 8€ / 20min</p>
+      <label><input type="checkbox" id="sex-face"> +2€ com rosto</label>
+      <label><input type="checkbox" id="sex-time"> +2€ +10 minutos (total 30min)</label>
+      <label><input type="checkbox" id="sex-audio"> +2€ com áudio</label>
+      <button class="btn" onclick="addSexting()">Adicionar sexting</button>
+    </div>
+
+    <div class="product" onclick="addSimple('Avaliação completa', 4)">
+      <strong>Avaliação completa</strong> — 4€
+    </div>
+    <div class="product" onclick="addSimple('Pack Gatinha (15 fotos + 1 vídeo)', 2)">
+      <strong>Pack das Gatinhas</strong> — 2€ cada
+    </div>
+
+    <div class="cart">
+      <h3>CARRINHO</h3>
+      <div id="cart-list">Vazio</div>
+      <div class="total" id="total">Total: 0€</div>
+      <button class="btn" onclick="checkout()" style="background:#00ff00;">Finalizar no Telegram</button>
+      <button class="btn" onclick="clearCart()" style="background:#666;">Limpar</button>
     </div>
   </div>
 </div>
-
-<div class="overlay-bg" id="overlay-bg" onclick="closePanel()"></div>
-<div id="panel" class="panel">
-  <span class="close" onclick="closePanel()">×</span>
-  <h3 id="panel-title"></h3>
-  <p id="panel-desc"></p>
-</div>
-
 <button class="music-toggle" onclick="toggleMusic()">♪ Música</button>
 
 <script>
-const services = {
-  packs: {
-    title: "Packs a partir de 4€",
-    desc: "Vídeos exclusivos com rosto a partir de 4€. Cada pack tem cerca de 5 minutos de conteúdo exclusivo."
-  },
-  vip1: {
-    title: "VIP Mensal - 10€",
-    desc: "Acesso mensal ao conteúdo VIP. Atualizações frequentes e prioridade nos pedidos."
-  },
-  vip3: {
-    title: "VIP 3 meses - 15€",
-    desc: "Pacote trimestral com desconto. Melhor custo-benefício para quem quer mais tempo de acesso."
-  },
-  vipforever: {
-    title: "VIP pra sempre - 30€",
-    desc: "Acesso vitalício a todo o conteúdo. Pague uma vez e tenha acesso permanente."
-  },
-  sexting: {
-    title: "Sexting",
-    desc: "Sessões de sexting: 8€ por 20min ou 10€ por 30min. +2€ com rosto e +2€ com áudio. Interação em tempo real."
-  },
-  avaliacao: {
-    title: "Avaliação Completa - 4€",
-    desc: "Avaliação completa por 4€. Análise detalhada e feedback personalizado."
-  },
-  gatinhas: {
-    title: "Pack das Gatinhas",
-    desc: "Escolha quantas gatinhas da network quiser. 2€ cada. Cada gatinha vem com 15 fotos e 1 vídeo."
-  }
-};
-
-let audioCtx;
-let musicPlaying = false;
-let musicNodes = [];
+let cart = [];
+let audioCtx, musicPlaying = false, musicNodes = [];
 
 function playClick() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
   osc.type = 'square';
   osc.frequency.setValueAtTime(880, audioCtx.currentTime);
   osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.08);
-  gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
   gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
+  osc.connect(gain).connect(audioCtx.destination);
   osc.start();
   osc.stop(audioCtx.currentTime + 0.1);
+}
+
+function toggleOptions(id) {
+  playClick();
+  const el = document.getElementById('opts-' + id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+
+function addPacks() {
+  playClick();
+  const qty = document.querySelector('input[name="packs"]:checked').value;
+  const prices = {1:4, 2:8, 3:10, 4:13, 5:18};
+  const price = prices[qty];
+  cart.push({ name: qty + ' Pack(s) de Vídeo', price: price });
+  updateCart();
+  document.getElementById('opts-packs').style.display = 'none';
+}
+
+function addSexting() {
+  playClick();
+  let price = 8;
+  let desc = 'Sexting 20min';
+  if (document.getElementById('sex-face').checked) { price += 2; desc += ' + rosto'; }
+  if (document.getElementById('sex-time').checked) { price += 2; desc += ' +10min'; }
+  if (document.getElementById('sex-audio').checked) { price += 2; desc += ' + áudio'; }
+  cart.push({ name: desc, price: price });
+  updateCart();
+  document.getElementById('opts-sexting').style.display = 'none';
+  document.querySelectorAll('#opts-sexting input').forEach(i => i.checked = false);
+}
+
+function addSimple(name, price) {
+  playClick();
+  cart.push({ name: name, price: price });
+  updateCart();
+}
+
+function updateCart() {
+  const list = document.getElementById('cart-list');
+  const totalEl = document.getElementById('total');
+  if (cart.length === 0) {
+    list.innerHTML = 'Vazio';
+    totalEl.textContent = 'Total: 0€';
+    return;
+  }
+  let total = 0;
+  list.innerHTML = cart.map((item, i) => {
+    total += item.price;
+    return `<div class="cart-item"><span>${item.name}</span><span>${item.price}€ <button onclick="removeItem(${i})" style="background:none;border:none;color:#ff5555;cursor:pointer;">×</button></span></div>`;
+  }).join('');
+  totalEl.textContent = 'Total: ' + total + '€';
+}
+
+function removeItem(i) {
+  playClick();
+  cart.splice(i, 1);
+  updateCart();
+}
+
+function clearCart() {
+  playClick();
+  cart = [];
+  updateCart();
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert('Carrinho vazio!');
+    return;
+  }
+  playClick();
+  const items = cart.map(i => i.name + ' (' + i.price + '€)').join(', ');
+  const total = cart.reduce((s, i) => s + i.price, 0);
+  const msg = `Gostaria de adquirir: ${items}. Total: ${total}€`;
+  const url = 'https://t.me/dudinha_69S?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
 }
 
 function startMusic() {
@@ -229,53 +249,23 @@ function startMusic() {
   const notes = [261, 329, 392, 329, 261, 196, 247, 196];
   let time = audioCtx.currentTime;
   notes.forEach((freq, i) => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
     osc.type = 'square';
     osc.frequency.value = freq;
-    gain.gain.value = 0.08;
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.gain.value = 0.07;
+    osc.connect(gain).connect(audioCtx.destination);
     osc.start(time + i * 0.25);
     osc.stop(time + i * 0.25 + 0.2);
     musicNodes.push(osc);
   });
-  setTimeout(() => {
-    if (musicPlaying) {
-      musicNodes = [];
-      startMusic();
-    }
-  }, notes.length * 250);
+  setTimeout(() => { if (musicPlaying) { musicNodes = []; startMusic(); } }, notes.length * 250);
 }
-
 function stopMusic() {
   musicPlaying = false;
   musicNodes.forEach(n => { try { n.stop(); } catch(e){} });
   musicNodes = [];
 }
-
-function toggleMusic() {
-  if (musicPlaying) stopMusic();
-  else startMusic();
-}
-
-document.querySelectorAll('.item').forEach(el => {
-  el.addEventListener('click', () => {
-    playClick();
-    const key = el.dataset.service;
-    const s = services[key];
-    document.getElementById('panel-title').textContent = s.title;
-    document.getElementById('panel-desc').textContent = s.desc;
-    document.getElementById('panel').style.display = 'block';
-    document.getElementById('overlay-bg').style.display = 'block';
-  });
-});
-
-function closePanel() {
-  playClick();
-  document.getElementById('panel').style.display = 'none';
-  document.getElementById('overlay-bg').style.display = 'none';
-}
+function toggleMusic() { musicPlaying ? stopMusic() : startMusic(); }
 </script>
 </body>
 </html>
